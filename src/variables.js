@@ -1,5 +1,5 @@
 function convertHMS(value) {
-	const sec = parseInt(value, 10) // convert value to number if it's string
+	const sec = parseInt(value, 10) || 0 // convert value to number if it's string, 0 if nothing is loaded
 	let hours = Math.floor(sec / 3600) // get hours
 	let minutes = Math.floor((sec - hours * 3600) / 60) // get minutes
 	let seconds = sec - hours * 3600 - minutes * 60 //  get seconds
@@ -26,6 +26,8 @@ module.exports = {
 		variables.push({ variableId: 'information', name: 'Information' })
 		variables.push({ variableId: 'version', name: 'spotify-controller Version' })
 		variables.push({ variableId: 'name', name: 'Track Name' })
+		// Buttons made from the old Track Name preset use $(...:track)
+		variables.push({ variableId: 'track', name: 'Track Name (same as name, for older buttons)' })
 		variables.push({ variableId: 'artist', name: 'Artist' })
 		variables.push({ variableId: 'album', name: 'Album' })
 		variables.push({ variableId: 'duration_hms', name: 'Track Duration (HMS)' })
@@ -52,6 +54,7 @@ module.exports = {
 				information: this.STATUS.information,
 				version: this.STATUS.version,
 				name: this.STATUS.playbackInfo.name,
+				track: this.STATUS.playbackInfo.name,
 				artist: this.STATUS.playbackInfo.artist,
 				album: this.STATUS.playbackInfo.album,
 				duration_hms: convertHMS(Math.round(this.STATUS.playbackInfo.duration / 1000)),

@@ -150,8 +150,8 @@ class moduleInstance extends InstanceBase {
 				self.checkFeedbacks()
 			})
 
+			// Sent by the app when it rejects a command. The connection itself is still up, so leave the status alone.
 			this.socket.on('error', function (error) {
-				self.updateStatus(InstanceStatus.ConnectionFailure)
 				self.log('error', 'Error from spotify-controller: ' + error)
 			})
 		}
