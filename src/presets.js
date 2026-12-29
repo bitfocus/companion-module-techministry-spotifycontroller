@@ -220,7 +220,7 @@ module.exports = {
 			category: 'Track',
 			name: 'Track Name',
 			style: {
-				text: 'TRACK:\\n$(spotify-controller:track)',
+				text: 'TRACK:\\n$(spotify-controller:name)',
 				size: '18',
 				color: combineRgb(255, 255, 255),
 				bgcolor: combineRgb(0, 0, 0),
