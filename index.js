@@ -49,8 +49,7 @@ class moduleInstance extends InstanceBase {
 	}
 
 	async destroy() {
-		clearInterval(this.POLLING_INTERVAL)
-		this.POLLING_INTERVAL = null
+		this.closeConnection()
 	}
 
 	async init(config) {
@@ -78,8 +77,22 @@ class moduleInstance extends InstanceBase {
 		this.checkVariables()
 	}
 
+	closeConnection() {
+		clearInterval(this.POLLING_INTERVAL)
+		this.POLLING_INTERVAL = null
+
+		if (this.socket) {
+			this.socket.removeAllListeners()
+			this.socket.disconnect()
+			this.socket = null
+			this.STATUS.information = 'Disconnected'
+		}
+	}
+
 	initConnection() {
 		let self = this
+
+		this.closeConnection()
 
 		if (this.config.host) {
 			this.log('info', `Opening connection to spotify-controller: ${this.config.host}:${this.config.port}`)
@@ -140,7 +153,7 @@ class moduleInstance extends InstanceBase {
 				if (status == false) {
 					self.updateStatus(InstanceStatus.UnknownWarning)
 					self.STATUS.information = 'Control has been disabled via spotify-controller.'
-					self.log('warning', 'Control has been disabled via spotify-controller.')
+					self.log('warn', 'Control has been disabled via spotify-controller.')
 				} else {
 					self.updateStatus(InstanceStatus.Ok)
 					self.STATUS.information = 'Control has been enabled via spotify-controller.'
@@ -178,7 +191,7 @@ class moduleInstance extends InstanceBase {
 	}
 
 	sendCommand(cmd, arg1 = null, arg2 = null, arg3 = null) {
-		if (this.socket !== undefined) {
+		if (this.socket) {
 			if (this.config.verbose) {
 				this.log('info', 'Sending: ' + cmd)
 			}
@@ -197,8 +210,6 @@ class moduleInstance extends InstanceBase {
 				this.socket.emit(cmd)
 			}
 		} else {
-			debug('Unable to send: Not connected to spotify-controller.')
-
 			if (this.config.verbose) {
 				this.log('warn', 'Unable to send: Not connected to spotify-controller.')
 			}
