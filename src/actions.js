@@ -1,3 +1,10 @@
+// Turns a share link such as https://open.spotify.com/playlist/[ID]?si=... into spotify:playlist:[ID].
+// Anything else is returned as it is.
+function toSpotifyUri(value) {
+	const link = value.trim().match(/^(?:https?:\/\/)?open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?([^?#]+)/i)
+	return link ? 'spotify:' + link[1].split('/').filter(Boolean).join(':') : value
+}
+
 module.exports = {
 	// ##########################
 	// #### Instance Actions ####
@@ -72,13 +79,13 @@ module.exports = {
 				{
 					type: 'textinput',
 					id: 'track',
-					label: 'Track ID',
+					label: 'Track, Album or Playlist (Spotify link or URI)',
 					default: 'spotify:track:',
 					useVariables: true,
 				},
 			],
 			callback: async (action) => {
-				let track = await self.parseVariablesInString(action.options.track)
+				let track = toSpotifyUri(await self.parseVariablesInString(action.options.track))
 
 				self.sendCommand('playtrack', track)
 			},
@@ -90,21 +97,21 @@ module.exports = {
 				{
 					type: 'textinput',
 					id: 'track',
-					label: 'Track ID',
+					label: 'Track (Spotify link or URI)',
 					default: 'spotify:track:',
 					useVariables: true,
 				},
 				{
 					type: 'textinput',
 					id: 'context',
-					label: 'Context ID',
+					label: 'Context (Spotify link or URI)',
 					default: 'spotify:album:',
 					useVariables: true,
 				},
 			],
 			callback: async (action) => {
-				let track = await self.parseVariablesInString(action.options.track)
-				let context = await self.parseVariablesInString(action.options.context)
+				let track = toSpotifyUri(await self.parseVariablesInString(action.options.track))
+				let context = toSpotifyUri(await self.parseVariablesInString(action.options.context))
 
 				self.sendCommand('playtrackincontext', track, context)
 			},

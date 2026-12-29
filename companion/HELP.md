@@ -32,6 +32,15 @@ Requires the free [spotify-controller](http://github.com/josephdadams/spotify-co
 | Repeat On/Off/Toggle        | ✅  |   ❌    |
 | Shuffle On/Off/Toggle       | ✅  |   ❌    |
 
+### Playing a track, album or playlist
+
+Use **Play Track By ID** and paste either of these. Variables are supported.
+
+- A share link, such as `https://open.spotify.com/playlist/[ID]`
+- A Spotify URI, such as `spotify:playlist:[ID]`
+
+Short links (`https://spotify.link/...`) are not supported.
+
 ## Available Variables
 
 _(All available on Mac; limited on Windows)_
